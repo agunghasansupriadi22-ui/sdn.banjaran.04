@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Raport Kelas 1 - SDN Banjaran 04 (Semester 1 TP 2026/2027)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --primary-light: #e8f1fa;
+      --accent: #eab308;
+      --accent-soft: #fef9c3;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* HEADER / BERANDA */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #1d6fa5 100%);
+      color: #fff;
+      padding: 28px 20px 38px;
+      border-bottom: 5px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(9, 50, 86, 0.2);
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .logo-wrap {
+      width: 108px;
+      height: 108px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .hero-info h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .hero-info .subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .badge-hero {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* NAVIGASI & PENGURUTAN */
+    .nav-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: -22px auto 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-tab {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-tab:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 76, 129, 0.25);
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 240px;
+      max-width: 340px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    /* PROFIL SEKOLAH & KELAS */
+    .profile-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+    .profile-panel h2 {
+      font-size: 1.18rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .profile-item {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .profile-item .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .profile-item .value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* KATALOG SISWA */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .catalog-header h2 { font-size: 1.25rem; color: var(--primary-dark); }
+    .catalog-note {
+      font-size: 0.88rem;
+      background: var(--accent-soft);
+      border: 1px solid #fde047;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #854d0e;
+      font-weight: 600;
+    }
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .student-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .student-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 28px rgba(15, 76, 129, 0.14);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .absen-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .lock-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .lock-status.unlocked {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .student-name {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .student-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .card-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* MODAL KATA KUNCI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 12px;
+    }
+    .modal-box h3 { font-size: 1.18rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .modal-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .key-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 4px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .key-input:focus { border-color: var(--primary); }
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .modal-btns { display: flex; gap: 10px; margin-top: 8px; }
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    /* HALAMAN DETAIL RAPORT SISWA */
+    .raport-view {
+      display: none;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+      border: 1px solid #cbd5e1;
+    }
+    .raport-view.active { display: block; }
+    .raport-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .btn-back {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .raport-kop {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 3px double #0f4c81;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .raport-kop img { width: 72px; height: 72px; object-fit: contain; }
+    .raport-kop-text h2 { font-size: 1.25rem; color: var(--primary-dark); }
+    .raport-kop-text p { font-size: 0.88rem; color: var(--muted); }
+
+    .biodata-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 24px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+    }
+    .biodata-row { display: flex; gap: 8px; }
+    .biodata-row strong { min-width: 145px; color: var(--primary-dark); }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      margin-top: 20px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 8px 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: center; }
+    th { background: #e8f1fa; color: var(--primary-dark); font-weight: 700; }
+    td.text-left, th.text-left { text-align: left; }
+    tr.sub-header td {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: left;
+      color: var(--primary-dark);
+    }
+    tr.total-row td {
+      background: #fef9c3;
+      font-weight: 800;
+      color: #713f12;
+    }
+    .two-col-tables {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .sign-area {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding: 0 24px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .sign-box { text-align: center; min-width: 210px; }
+    .sign-space { height: 64px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    @media print {
+      .hero, .nav-bar, .profile-panel, #catalogSection, .raport-toolbar, footer {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .raport-view { box-shadow: none; border: none; padding: 0; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BERANDA -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="logo-wrap">
+          <img src="LOGO SDN BANJARAN 04.webp" alt="Logo SDN Banjaran 04" />
+        </div>
+        <div class="hero-info">
+          <h1>PORTAL E-RAPORT SISWA KELAS 1</h1>
+          <div class="subtitle">SDN BANJARAN 04 &bull; Kabupaten Bandung, Jawa Barat</div>
+          <div class="hero-badges">
+            <span class="badge-hero">Tahun Pelajaran 2026/2027</span>
+            <span class="badge-hero">Semester 1 (Juli &ndash; Desember 2026)</span>
+            <span class="badge-hero">Wali Kelas: Agung Hasan Supriadi</span>
+            <span class="badge-hero">25 Siswa Aktif</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 0 16px;">
+    <!-- NAVIGASI & URUTAN -->
+    <nav class="nav-bar" aria-label="Navigasi dan Pengurutan">
+      <div class="nav-tabs">
+        <button class="btn-tab active" data-sort="absen" onclick="setSort('absen', this)">
+          Katalog Urut Absen (001&ndash;025)
+        </button>
+        <button class="btn-tab" data-sort="nama" onclick="setSort('nama', this)">
+          Urut Nama (A&ndash;Z)
+        </button>
+        <button class="btn-tab" data-sort="ranking" onclick="setSort('ranking', this)">
+          Urut Peringkat
+        </button>
+        <button class="btn-tab active" id="btnToggleProfil" onclick="toggleProfil(this)">
+          Profil Sekolah &amp; Kelas
+        </button>
+      </div>
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari nama siswa atau kode (mis. 001)..."
+          oninput="renderCatalog()"
+        />
+      </div>
+    </nav>
+
+    <!-- PROFIL SEKOLAH & KELAS -->
+    <section class="profile-panel" id="profilSection">
+      <h2>Profil Sekolah, Wali Kelas &amp; Panduan Akses Raport</h2>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <div class="label">Nama Sekolah</div>
+          <div class="value">SDN Banjaran 04</div>
+        </div>
+        <div class="profile-item">
+          <div class="label">Kelas / Semester</div>
+          <div class="value">Kelas I (Satu) / Semester 1</div>
+        </div>
+        <div class="profile-item">
+          <div class="label">Wali Kelas 1</div>
+          <div class="value">Agung Hasan Supriadi</div>
+        </div>
+        <div class="profile-item">
+          <div class="label">Kata Kunci Akses Siswa</div>
+          <div class="value">Nomor Absen 3 Digit (001 s.d. 025)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG SISWA -->
+    <section id="catalogSection">
+      <div class="catalog-header">
+        <h2 id="catalogTitle">Katalog Raport Siswa (Urut Nomor Absen 001 &ndash; 025)</h2>
+        <div class="catalog-note">
+          Klik katalog siswa lalu masukkan kata kunci sesuai nomor absen (001 &ndash; 025)
+        </div>
+      </div>
+      <div class="student-grid" id="studentGrid"></div>
+    </section>
+
+    <!-- DETAIL PROFIL & RAPORT SISWA -->
+    <section class="raport-view" id="raportView"></section>
+  </main>
+
+  <!-- MODAL KATA KUNCI -->
+  <div class="modal-backdrop" id="keyModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon">&#128274;</div>
+      <h3 id="modalStudentName">Nama Siswa</h3>
+      <p id="modalPrompt">Masukkan kata kunci 3 digit nomor absen untuk membuka profil &amp; raport siswa ini.</p>
+      <input
+        type="password"
+        id="keyInput"
+        class="key-input"
+        maxlength="3"
+        inputmode="numeric"
+        placeholder="&bull;&bull;&bull;"
+        onkeydown="if(event.key==='Enter') verifyKey()"
+      />
+      <div class="error-msg" id="keyError">Kata kunci salah! Gunakan 3 digit nomor absen siswa (contoh: 001).</div>
+      <div class="modal-btns">
+        <button class="btn-secondary" onclick="closeModal()">Batal</button>
+        <button class="btn-primary" onclick="verifyKey()">Buka Raport</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 SDN Banjaran 04 &bull; Sistem Informasi E-Raport Kelas 1 Semester 1 (Tahun Pelajaran 2026/2027)
+  </footer>
+
+  <script>
+    const RAW_STUDENTS = [
+      { no: 1, kode: "001", nama: "ABDUL RAHMAN ALFATIH OTHMAN", ttl: "Bandung, 19 Oktober 2019", alamat: "Kp. Ciapus RT.002/RW.006 Ds. Ciapus" },
+      { no: 2, kode: "002", nama: "ABDUL ROHMAN", ttl: "Bandung, 24 Januari 2019", alamat: "Kp. Blokdesa RT.02/RW.06 Ds. Banjaran Wetan" },
+      { no: 3, kode: "003", nama: "AZRIEL ALFARIZQI GUNAWAN", ttl: "Bandung, 16 Oktober 2019", alamat: "Kp. Cinta Asih RT.05/RW.02" },
+      { no: 4, kode: "004", nama: "AZZAHRA HASNA MAULIDYA", ttl: "Bandung, 7 November 2019", alamat: "Kp. Neglasari RT.03/RW.03 Ds. Ciapus" },
+      { no: 5, kode: "005", nama: "BAYU RIZKI PRASETIA", ttl: "Bandung, 15 April 2020", alamat: "Kp. Pintuloji RT.01/RW.06 Ds. Banjaran Kulon" },
+      { no: 6, kode: "006", nama: "BALQIS LISMA ARIPIN", ttl: "Bandung, 23 November 2019", alamat: "Kp. Blokdesa RT.01/RW.05 Ds. Banjaran Wetan" },
+      { no: 7, kode: "007", nama: "BAGJA GUMILAR", ttl: "Bandung, 1 Desember 2019", alamat: "Kp. Blokdesa" },
+      { no: 8, kode: "008", nama: "ELYASMIN MUFIDA PUTRI", ttl: "Bandung, 1 September 2019", alamat: "Kp. Cinta Asih RT.03/RW.02" },
+      { no: 9, kode: "009", nama: "FELISHA EMBUN AZIZAH", ttl: "Bandung, 16 Maret 2020", alamat: "Kp. Neglasari RT.07/RW.03 Ds. Ciapus" },
+      { no: 10, kode: "010", nama: "FATIMAH FAUZIAH AZAHRA", ttl: "Bandung, 6 April 2020", alamat: "Kp. Blokdesa RT.02/RW.05 Ds. Banjaran Wetan" },
+      { no: 11, kode: "011", nama: "HIFZA ZARMINA", ttl: "Bandung, 20 Oktober 2020", alamat: "Kp. Sawahlega RT.01/RW.04 Ds. Ciapus" },
+      { no: 12, kode: "012", nama: "KAHIYANG FAIZAN", ttl: "Garut, 7 September 2019", alamat: "Kp. Pengkolan Jln. Kapten Sawono Belakang RT.03/RW.03 Ds. Banjaran Wetan" },
+      { no: 13, kode: "013", nama: "KHANSYA RIZHAB CALISTA", ttl: "Bandung, 8 Agustus 2019", alamat: "Kp. Cinta Asih RT.06/RW.02 Ds. Banjaran Kulon" },
+      { no: 14, kode: "014", nama: "MUHAMMAD AZZAM AL-FAQIH", ttl: "Bandung, 4 Juni 2019", alamat: "Kp. Neglasari RT.07/RW.03 Ds. Ciapus" },
+      { no: 15, kode: "015", nama: "MAUDY AULIA PUTRI", ttl: "Bandung, 9 November 2019", alamat: "Kp. Pengkolan RT.04/RW.03" },
+      { no: 16, kode: "016", nama: "MUHAMMAD AFNAN ALFARIZQI", ttl: "Bandung, 24 Agustus 2019", alamat: "Kp. Ciapus RT.02/RW.06 Ds. Ciapus" },
+      { no: 17, kode: "017", nama: "MUHAMMAD ALVIS SETIANA RAMADHAN", ttl: "Bandung, 21 Mei 2019", alamat: "Kp. Neglasari RT.07/RW.03 Ds. Ciapus" },
+      { no: 18, kode: "018", nama: "MOCHAMMAD RAFFA PUTRA", ttl: "Bandung, 27 September 2019", alamat: "Kp. Cinta Asih RT.007/RW.002 Ds. Banjaran Kulon" },
+      { no: 19, kode: "019", nama: "ORIN PUTRI RAMADHANIA", ttl: "Bandung, 22 Mei 2019", alamat: "Kp. Blokdesa RT.02/RW.06 Ds. Banjaran Wetan" },
+      { no: 20, kode: "020", nama: "REVANIA ALESHA", ttl: "Bandung, 14 Juli 2019", alamat: "Kp. Pintuloji RT.02/RW.06 Ds. Banjaran" },
+      { no: 21, kode: "021", nama: "RESTI LAYUNG WATI", ttl: "Bandung, 17 Februari 2018", alamat: "Kp. Neglasari RT.06/RW.03 Ds. Ciapus" },
+      { no: 22, kode: "022", nama: "SAFINATUN NAZZA", ttl: "Bandung, 26 Agustus 2019", alamat: "Kp. Blokdesa RT.02/RW.06 Ds. Banjaran Wetan" },
+      { no: 23, kode: "023", nama: "SALSA NUR APRILIANI", ttl: "Bandung, 9 April 2019", alamat: "Kp. Cinta RT.04/RW.01 Ds. Ciapus" },
+      { no: 24, kode: "024", nama: "ZARA SOFFIA KURNIAWAN", ttl: "Bandung, 31 Desember 2018", alamat: "Kp. Sirnapikir RT.02/RW.02" },
+      { no: 25, kode: "025", nama: "JIHAN ANINDIRA NADIN", ttl: "Brebes, 2 Oktober 2018", alamat: "Bojong Pulus RT.01/RW.02 Banjaran Wetan" }
+    ];
+
+    const DAFTAR_MAPEL = [
+      { kategori: "Muatan Pelajaran", nama: "Pendidikan Pancasila" },
+      { kategori: "Muatan Pelajaran", nama: "Bahasa Indonesia" },
+      { kategori: "Muatan Pelajaran", nama: "Matematika" },
+      { kategori: "Muatan Pelajaran", nama: "Pendidikan Agama Islam dan Budi Pekerti" },
+      { kategori: "Muatan Pelajaran", nama: "Pendidikan Jasmani dan Olahraga" },
+      { kategori: "Muatan Lokal", nama: "BTHQ (Pendidikan Mengaji)" },
+      { kategori: "Muatan Lokal", nama: "Bahasa Sunda" },
+      { kategori: "Muatan Lokal", nama: "Bahasa Inggris" }
+    ];
+
+    const ASPEK_SOSIAL = [
+      "Tanggung Jawab", "Jujur", "Peduli", "Kerjasama", "Santun", "Percaya Diri", "Disiplin"
+    ];
+
+    const ASPEK_SPIRITUAL = [
+      "Berdoa sebelum memulai aktivitas",
+      "Khusuk dalam berdoa",
+      "Khusuk dalam beribadah",
+      "Beribadah tepat waktu",
+      "Perilaku bersyukur"
+    ];
+
+    // Membangun struktur data raport lengkap sesuai file Excel Semester 1
+    const STUDENTS = RAW_STUDENTS.map(s => ({
+      ...s,
+      kelas: "I (Satu) / Semester 1 (Juli - Desember 2026)",
+      mapel: DAFTAR_MAPEL.map(m => ({
+        kategori: m.kategori,
+        nama: m.nama,
+        juli: 100,
+        agustus: 100,
+        september: 100,
+        oktober: null,
+        november: null,
+        desember: null,
+        rata_bln: 100,
+        uts: null,
+        uas: null,
+        rata_ujian: null,
+        kkm: 100,
+        persen: 100,
+        predikat: "A"
+      })),
+      sikap_sosial: ASPEK_SOSIAL.map(aspek => ({ aspek, nilai: null, predikat: null })),
+      sikap_spiritual: ASPEK_SPIRITUAL.map(aspek => ({ aspek, nilai: null, predikat: null })),
+      rekap: {
+        rata_kkm: 100,
+        predikat_kkm: "A",
+        rata_sosial: null,
+        predikat_sosial: null,
+        rata_spiritual: null,
+        predikat_spiritual: null,
+        nilai_keseluruhan: 100,
+        predikat_akhir: "A",
+        persentase: 100,
+        hari_hadir: null,
+        total_hari: null,
+        persen_hadir: null,
+        ranking: 1
+      }
+    }));
+
+    let currentSort = 'absen';
+    let selectedStudent = null;
+    const unlockedCodes = new Set();
+
+    function fmt(val) {
+      return (val === null || val === undefined || val === '') ? '-' : val;
+    }
+
+    function setSort(mode, btnEl) {
+      currentSort = mode;
+      document.querySelectorAll('.nav-tabs .btn-tab[data-sort]').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const titles = {
+        absen: 'Katalog Raport Siswa (Urut Nomor Absen 001 \u2013 025)',
+        nama: 'Katalog Raport Siswa (Urut Abjad Nama A \u2013 Z)',
+        ranking: 'Katalog Raport Siswa (Urut Peringkat Kelas)'
+      };
+      document.getElementById('catalogTitle').textContent = titles[mode] || titles.absen;
+      closeRaportView();
+      renderCatalog();
+    }
+
+    function toggleProfil(btnEl) {
+      const panel = document.getElementById('profilSection');
+      const isHidden = panel.style.display === 'none';
+      panel.style.display = isHidden ? 'block' : 'none';
+      btnEl.classList.toggle('active', isHidden);
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let list = [...STUDENTS];
+
+      if (currentSort === 'nama') {
+        list.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+      } else if (currentSort === 'ranking') {
+        list.sort((a, b) => (a.rekap.ranking || 999) - (b.rekap.ranking || 999) || a.no - b.no);
+      } else {
+        list.sort((a, b) => a.no - b.no);
+      }
+
+      if (q) {
+        list = list.filter(s =>
+          s.nama.toLowerCase().includes(q) ||
+          s.kode.includes(q) ||
+          String(s.no) === q
+        );
+      }
+
+      const grid = document.getElementById('studentGrid');
+      if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#64748b;">Data siswa tidak ditemukan.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(s => {
+        const isUnlocked = unlockedCodes.has(s.kode);
+        return `
+          <article class="student-card" onclick="handleCardClick('${s.kode}')">
+            <div>
+              <div class="card-top">
+                <span class="absen-badge">No. ${s.kode}</span>
+                <span class="lock-status ${isUnlocked ? 'unlocked' : ''}">
+                  ${isUnlocked ? '&#128275; Terbuka' : '&#128274; Kata Kunci'}
+                </span>
+              </div>
+              <div class="student-name">${s.nama}</div>
+              <div class="student-meta">${s.ttl}</div>
+            </div>
+            <div class="card-action">
+              <span>${isUnlocked ? 'Lihat Profil &amp; Raport' : 'Klik &amp; Masukkan Kode'}</span>
+              <span>&rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleCardClick(kode) {
+      const student = STUDENTS.find(s => s.kode === kode);
+      if (!student) return;
+
+      if (unlockedCodes.has(kode)) {
+        openRaportView(student);
+        return;
+      }
+
+      selectedStudent = student;
+      document.getElementById('modalStudentName').textContent = student.nama;
+      document.getElementById('modalPrompt').textContent =
+        'Masukkan kata kunci akses raport untuk siswa ini (3 digit nomor urut absen).';
+      const input = document.getElementById('keyInput');
+      input.value = '';
+      document.getElementById('keyError').style.display = 'none';
+      document.getElementById('keyModal').classList.add('open');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeModal() {
+      document.getElementById('keyModal').classList.remove('open');
+      selectedStudent = null;
+    }
+
+    function verifyKey() {
+      if (!selectedStudent) return;
+      const entered = document.getElementById('keyInput').value.trim();
+      if (entered === selectedStudent.kode) {
+        unlockedCodes.add(selectedStudent.kode);
+        const target = selectedStudent;
+        closeModal();
+        renderCatalog();
+        openRaportView(target);
+      } else {
+        const err = document.getElementById('keyError');
+        err.style.display = 'block';
+        document.getElementById('keyInput').select();
+      }
+    }
+
+    function closeRaportView() {
+      document.getElementById('raportView').classList.remove('active');
+      document.getElementById('catalogSection').style.display = 'block';
+    }
+
+    function openRaportView(s) {
+      const muatanPelajaran = s.mapel.filter(m => m.kategori === 'Muatan Pelajaran');
+      const muatanLokal = s.mapel.filter(m => m.kategori === 'Muatan Lokal');
+
+      const renderMapelRows = (items) => items.map((m, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td class="text-left"><strong>${m.nama}</strong></td>
+          <td>${fmt(m.juli)}</td>
+          <td>${fmt(m.agustus)}</td>
+          <td>${fmt(m.september)}</td>
+          <td>${fmt(m.oktober)}</td>
+          <td>${fmt(m.november)}</td>
+          <td>${fmt(m.desember)}</td>
+          <td><strong>${fmt(m.rata_bln)}</strong></td>
+          <td>${fmt(m.uts)}</td>
+          <td>${fmt(m.uas)}</td>
+          <td>${fmt(m.rata_ujian)}</td>
+          <td><strong>${fmt(m.kkm)}</strong></td>
+          <td>${m.persen !== null ? m.persen + '%' : '-'}</td>
+          <td><strong>${fmt(m.predikat)}</strong></td>
+        </tr>
+      `).join('');
+
+      const view = document.getElementById('raportView');
+      view.innerHTML = `
+        <div class="raport-toolbar">
+          <button class="btn-back" onclick="closeRaportView()">&larr; Kembali ke Katalog Siswa</button>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:0.86rem;color:#15803d;font-weight:700;">
+              &#128275; Kode Akses Terverifikasi (${s.kode})
+            </span>
+            <button class="btn-print" onclick="window.print()">&#128424; Cetak / Simpan PDF</button>
+          </div>
+        </div>
+
+        <div class="raport-kop">
+          <img src="LOGO SDN BANJARAN 04.webp" alt="Logo SDN Banjaran 04" />
+          <div class="raport-kop-text">
+            <h2>LAPORAN HASIL BELAJAR &amp; PENILAIAN BULANAN SISWA (RAPORT)</h2>
+            <p><strong>SDN BANJARAN 04</strong> &bull; Tahun Pelajaran 2026/2027 &bull; Semester 1 (Juli &ndash; Desember 2026)</p>
+          </div>
+        </div>
+
+        <!-- PROFIL LENGKAP SISWA -->
+        <div class="biodata-box">
+          <div class="biodata-row"><strong>Nama Lengkap Siswa</strong><span>: ${s.nama}</span></div>
+          <div class="biodata-row"><strong>Kelas / Semester</strong><span>: ${s.kelas}</span></div>
+          <div class="biodata-row"><strong>Nomor Urut / Kode</strong><span>: ${s.kode} (Absen ke-${s.no})</span></div>
+          <div class="biodata-row"><strong>Tempat, Tanggal Lahir</strong><span>: ${s.ttl}</span></div>
+          <div class="biodata-row" style="grid-column:1/-1;"><strong>Alamat Lengkap</strong><span>: ${s.alamat}</span></div>
+        </div>
+
+        <!-- TABEL A: PENILAIAN AKADEMIK -->
+        <div class="section-title">A. TABEL PENILAIAN BULANAN (JULI &ndash; DESEMBER 2026) &amp; UJIAN</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">No</th>
+                <th rowspan="2" class="text-left">Mata Pelajaran</th>
+                <th colspan="7">Penilaian Bulanan Semester 1 (2026)</th>
+                <th colspan="3">Penilaian Ujian</th>
+                <th colspan="3">Nilai Akhir / KKM</th>
+              </tr>
+              <tr>
+                <th>Jul</th><th>Ags</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Des</th><th>Rata2</th>
+                <th>UTS</th><th>UAS</th><th>Rata2</th>
+                <th>KKM</th><th>%</th><th>Predikat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="sub-header"><td colspan="15">Bagian A. Muatan Pelajaran</td></tr>
+              ${renderMapelRows(muatanPelajaran)}
+              <tr class="sub-header"><td colspan="15">Bagian B. Muatan Lokal</td></tr>
+              ${renderMapelRows(muatanLokal)}
+              <tr class="total-row">
+                <td colspan="12" class="text-left">RATA-RATA NILAI AKADEMIK &amp; KKM</td>
+                <td>${fmt(s.rekap.rata_kkm)}</td>
+                <td>${s.rekap.persentase}%</td>
+                <td>${fmt(s.rekap.predikat_kkm)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TABEL B & C: SIKAP SOSIAL & SPIRITUAL -->
+        <div class="two-col-tables">
+          <div>
+            <div class="section-title">B. PENILAIAN SIKAP SOSIAL</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>No</th><th class="text-left">Aspek Sikap Sosial</th><th>Nilai</th><th>Predikat</th></tr>
+                </thead>
+                <tbody>
+                  ${s.sikap_sosial.map((item, i) => `
+                    <tr>
+                      <td>${i + 1}</td>
+                      <td class="text-left">${item.aspek}</td>
+                      <td>${fmt(item.nilai)}</td>
+                      <td>${fmt(item.predikat)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title">C. PENILAIAN SIKAP SPIRITUAL</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>No</th><th class="text-left">Aspek Sikap Spiritual</th><th>Nilai</th><th>Predikat</th></tr>
+                </thead>
+                <tbody>
+                  ${s.sikap_spiritual.map((item, i) => `
+                    <tr>
+                      <td>${i + 1}</td>
+                      <td class="text-left">${item.aspek}</td>
+                      <td>${fmt(item.nilai)}</td>
+                      <td>${fmt(item.predikat)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL D: REKAPITULASI -->
+        <div class="section-title">D. REKAPITULASI NILAI KESELURUHAN, KEHADIRAN &amp; PERINGKAT</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-left">Komponen Penilaian</th>
+                <th>Skor / Capaian</th>
+                <th>Predikat</th>
+                <th class="text-left">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left">Rata-rata Nilai KKM Akademik (Tabel A)</td>
+                <td><strong>${fmt(s.rekap.rata_kkm)}</strong></td>
+                <td><strong>${fmt(s.rekap.predikat_kkm)}</strong></td>
+                <td class="text-left">Gabungan Penilaian Bulanan &amp; Ujian</td>
+              </tr>
+              <tr>
+                <td class="text-left">Rerata Nilai Sikap Sosial (Tabel B)</td>
+                <td>${fmt(s.rekap.rata_sosial)}</td>
+                <td>${fmt(s.rekap.predikat_sosial)}</td>
+                <td class="text-left">7 Aspek Sikap Sosial</td>
+              </tr>
+              <tr>
+                <td class="text-left">Rerata Nilai Sikap Spiritual (Tabel C)</td>
+                <td>${fmt(s.rekap.rata_spiritual)}</td>
+                <td>${fmt(s.rekap.predikat_spiritual)}</td>
+                <td class="text-left">5 Aspek Sikap Spiritual</td>
+              </tr>
+              <tr class="total-row">
+                <td class="text-left">NILAI KESELURUHAN &amp; PERSENTASE</td>
+                <td>${fmt(s.rekap.nilai_keseluruhan)} (${s.rekap.persentase}%)</td>
+                <td>${fmt(s.rekap.predikat_akhir)}</td>
+                <td class="text-left">Skala Predikat: A (90-100), B (80-89), C (70-79), D (&lt;70)</td>
+              </tr>
+              <tr>
+                <td class="text-left">Kehadiran Siswa</td>
+                <td>${fmt(s.rekap.hari_hadir)} / ${fmt(s.rekap.total_hari)} Hari</td>
+                <td>${fmt(s.rekap.persen_hadir)}</td>
+                <td class="text-left">Rekap Kehadiran Semester 1</td>
+              </tr>
+              <tr>
+                <td class="text-left"><strong>Peringkat di Kelas (dari 25 Siswa)</strong></td>
+                <td><strong>Peringkat ${fmt(s.rekap.ranking)}</strong></td>
+                <td>-</td>
+                <td class="text-left">Berdasarkan Nilai Keseluruhan Kelas 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sign-area">
+          <div class="sign-box">
+            <div>Mengetahui,</div>
+            <div><strong>Kepala SDN Banjaran 04</strong></div>
+            <div class="sign-space"></div>
+            <div>( ........................................ )</div>
+          </div>
+          <div class="sign-box">
+            <div>Banjaran, Desember 2026</div>
+            <div><strong>Guru Kelas 1</strong></div>
+            <div class="sign-space"></div>
+            <div><strong><u>Agung Hasan Supriadi</u></strong></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('catalogSection').style.display = 'none';
+      view.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderCatalog();
+  </script>
+</body>
+</html>
